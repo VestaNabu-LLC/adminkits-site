@@ -1,5 +1,15 @@
 # adminkits.monaidea.com
 
-Admin Kits, a Monaidea category: practical workbooks for the people who run their team's software. Served by GitHub Pages from `main` (custom domain in `CNAME`). Plain HTML and CSS, nothing that runs: no scripts on a category's site (decision #52 of the StandAloneHarnessed project). `style.css` is a copy of www.monaidea.com's.
+Monaidea's Admin Kits: workbooks sold from their own pages. Rules for anyone
+changing it: `CLAUDE.md`.
 
-Made by hand for the first product, before the platform publishes categories itself (the plan's C2), which then takes this address over with the same paths.
+A page under `pages/` holds content only. The stamper of the Monaidea brand
+(repository `VestaNabu-LLC/monaidea`, folder `brand/`) writes the finished
+pages into this repository; they are committed, and GitHub Pages serves `main`
+as it is. A check on every push fails when the committed files are not what
+the stamper writes.
+
+```sh
+git clone --depth 1 https://github.com/VestaNabu-LLC/monaidea ../monaidea   # once; later: git -C ../monaidea pull
+node ../monaidea/brand/stamp.mjs .            # then commit what it wrote
+```
